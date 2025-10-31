@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ITSI INSA</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+      :root{
+        --color-primario:#004c7a;
+        --color-secundario:#00b4d8;
+        --color-fondo:#f7f9fb;
+        --color-texto:#222;
+      }
+      body{
+        font-family:Arial,Helvetica,sans-serif;
+        margin:0;
+        background:var(--color-fondo);
+        color:var(--color-texto);
+        transition:background 0.3s ease;
+      }
+
+      header{
+        background:var(--color-primario);
+        color:white;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:10px 20px;
+        position:sticky;
+        top:0;
+        z-index:100;
+      }
+      #logo{
+        display:flex;
+        align-items:center;
+        gap:10px;
+      }
+      #logo img{
+        width:40px;
+        height:40px;
+        object-fit:cover;
+        border-radius:50%;
+      }
+      #logo h1{
+        margin:0;
+        font-size:1.4rem;
+        letter-spacing:1px;
+      }
+
+      nav ul{
+        list-style:none;
+        margin:0;
+        padding:0;
+        display:flex;
+        gap:20px;
+      }
+      nav button{
+        background:none;
+        border:none;
+        color:white;
+        font-size:1rem;
+        cursor:pointer;
+        padding:10px 16px;
+        border-radius:50px;
+        transition:all 0.3s ease;
+        position:relative;
+      }
+      nav button::before{
+        content:'';
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%,-50%) scale(0);
+        width:110%;
+        height:110%;
+        border-radius:50%;
+        border:2px solid var(--color-secundario);
+        opacity:0;
+        transition:all 0.4s ease;
+        z-index:-1;
+      }
+      nav button.active::before{
+        transform:translate(-50%,-50%) scale(1);
+        opacity:1;
+      }
+      nav button:hover{
+        color:var(--color-secundario);
+      }
+
+      main{
+        padding:40px 20px;
+        text-align:center;
+        transition:background 0.3s ease;
+      }
+      section{
+        margin:40px auto;
+        max-width:900px;
+        padding:30px;
+        border-radius:12px;
+        background:white;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        transition:opacity 0.5s ease, transform 0.5s ease;
+      }
+      section h2{
+        color:var(--color-primario);
+        margin-top:0;
+      }
+      .fadeIn{opacity:1;transform:translateY(0);}
+      .fadeOut{opacity:0;transform:translateY(20px);}
+
+      .profesores{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:20px;
+      }
+      .profesor{
+        background:#f0f4f8;
+        border-radius:12px;
+        width:160px;
+        padding:10px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        transition:transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .profesor:hover{
+        transform:translateY(-4px);
+        box-shadow:0 4px 12px rgba(0,0,0,0.15);
+      }
+      .profesor img{
+        width:100%;
+        height:140px;
+        object-fit:cover;
+        border-radius:8px;
+      }
+
+      .bg-inicio{background:linear-gradient(135deg,#e3f2fd,#ffffff);}
+      .bg-ano1{background:linear-gradient(135deg,#e0f7fa,#ffffff);}
+      .bg-ano2{background:linear-gradient(135deg,#fff8e1,#ffffff);}
+      .bg-ano3{background:linear-gradient(135deg,#e8f5e9,#ffffff);}
+
+      footer{
+        text-align:center;
+        padding:20px;
+        font-size:0.9rem;
+        color:#555;
+      }
+
+      .evento{
+        display:flex;
+        flex-wrap:wrap;
+        gap:20px;
+        align-items:center;
+        margin-top:20px;
+        background:#f9fbfc;
+        border-radius:10px;
+        padding:15px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.05);
+      }
+      .evento img{
+        width:200px;
+        height:140px;
+        object-fit:cover;
+        border-radius:10px;
+      }
+      .info-evento{
+        text-align:left;
+        flex:1;
+      }
+    </style>
+</head>
+<body>
+  <header>
+    <div id="logo">
+      <img src="https://bachilleratoitsi.vercel.app/assets/images/ITSI%20logo.png" alt="Logo ITSI">
+      <h1>ITSI</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><button class="active" onclick="mostrarSeccion('inicio', this)">Inicio</button></li>
+        <li><button onclick="mostrarSeccion('ano1', this)">1° Año</button></li>
+        <li><button onclick="mostrarSeccion('ano2', this)">2° Año</button></li>
+        <li><button onclick="mostrarSeccion('ano3', this)">3° Año</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="bg-inicio">
+
+    <!-- INICIO -->
+    <section id="inicio" class="fadeIn">
+      <h2>Bienvenido al Bachillerato ITSI</h2>
+      <p>Explora los diferentes años, conoce a los docentes, los temas y los eventos de este bachillerato técnico en informática del INSA.</p>
+      <h3> Acerca de nuestro bachillerato </h3>
+      <p>La especialidad en Infraestructura Tecnológica y Servicios Informáticos (ITSI) proporciona al estudiante las herramientas necesarias
+      para desarrollar habilidades y destrezas en mantenimiento preventivo y correctivo de computadoras, configuración y mantenimiento de los equipos informáticos en estado óptimo para su buen desempeño, instalación y administración de redes locales;
+      también es capaz de proveer soporte técnico a las empresas e implementar políticas de procedimientos técnicos.</p>
+      <img src="https://bachilleratoitsi.vercel.app/assets/images/ITSI%20logo.png" alt="Logo ITSI" width="150">
+      <p>Selecciona un año en el menú para comenzar.</p>
+    </section>
+
+    <!-- AÑO 1 -->
+    <section id="ano1" class="fadeOut" style="display:none;">
+      <h2>1° Año - Bachillerato ITSI</h2>
+
+      <h3>Profesores</h3>
+      <div class="profesores">
+        <div class="profesor">
+          <img src="https://bachilleratoitsi.vercel.app/assets/images/lor.PNG" alt="Prof. Roberto Arturo Arias.">
+          <p>Prof. Roberto Arturo Arias</p>
+        </div>
+        <div class="profesor">
+          <img src="https://bachilleratoitsi.vercel.app/assets/images/docente-wilson.jpeg" alt="Prof. Wilson Hernández Rivas.">
+          <p>Prof. Wilson Hernández Rivas</p>
+        </div>
+      </div>
+
+      <h3>Temas</h3>
+      <div class="temas">
+      <ul>
+        <li>Instalación y mantenimiento de sistemas eléctricos y redes informáticas</li>
+        <li>Instalación y mantenimiento de equipo ofimático</li>
+        <li>Instalación y mantenimiento aplicaciones ofimáticas</li>
+        <li>Utilización de herramientas de diseño Multimedia</li>
+        <li>Análisis de sistemas utilizando lógica de programación</li>
+        <li>Lecturas de documentos en inglés sobre tecnología de la información y telecomunicaciones</li>
+      </ul>
+      </div>
+
+      <h3>Eventos</h3>
+      <div class="evento">
+        <img src="https://bachilleratoitsi.vercel.app/assets/images/tierra.jpg" alt="Día de la Tierra">
+        <div class="info-evento">
+          <h4>DÍA DE LA TIERRA</h4>
+          <p>Se convive como familia y se enseña a cuidar y amar el planeta. Incluye proyectos ecológicos y desayuno entre alumnos y docentes.</p>
+          <p><strong>Fecha:</strong> 22 de abril</p>
+          <p><strong>Lugar:</strong> Zona verde del INSA</p>
+        </div>
+      </div>
+
+      <div class="evento">
+        <img src="https://bachilleratoitsi.vercel.app/assets/images/emprendedurismo.jpg" alt="Feria de Emprendedurismo">
+        <div class="info-evento">
+          <h4>FERIA DE EMPRENDEDURISMO</h4>
+          <p>Los alumnos ponen en práctica conocimientos de emprendedurismo, aprendiendo a generar ingresos con creatividad y trabajo en equipo.</p>
+        </div>
+      </div>
+
+      <div class="evento">
+        <img src="https://bachilleratoitsi.vercel.app/assets/images/logros.jpg" alt="Feria de Logros">
+        <div class="info-evento">
+          <h4>FERIA DE LOGROS</h4>
+          <p>Los estudiantes presentan proyectos que demuestran sus capacidades y compiten con otros bachilleratos, obteniendo reconocimientos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AÑO 2 -->
+    <section id="ano2" class="fadeOut" style="display:none;">
+      <h2>2° Año - Bachillerato ITSI</h2>
+
+      <h3>Profesores</h3>
+      <div class="profesores">
+        <div class="profesor">
+          <img src="https://bachilleratoitsi.vercel.app/assets/images/inge-marta.jpeg" alt="Ing. Marta de Minero">
+          <p>Ing. Marta de Minero</p>
+        </div>
+        <div class="profesor">
+          <img src="https://bachilleratoitsi.vercel.app/assets/images/nico.PNG" alt="Prof. Nicolás Trejo">
+          <p>Prof. Nicolás Trejo</p>
+        </div>
+      </div>
+
+      <h3>Temas</h3>
+      <div class="temas">
+      <ul>
+        <li>Desarrollo de aplicaciones de software para la solución de problemas</li>
+        <li>Instalación y mantenimiento de redes informáticas</li>
+        <li>Instalación y mantenimiento de redes inalámbricas y de voz</li>
+        <li>Supervisión de la aplicación de estándares internacionales de TI</li>
+        <li>Gestión de la seguridad informática</li>
+        <li>Lectura y escritura de documentos en inglés sobre redes y seguridad</li>
+        <li>Diseño del plan de negocio</li>
+        <li>Proyecto Tecnológico</li>
+      </ul>
+      </div>
+
+      <h3>Eventos</h3>
+      <div class="evento">
+        <img src="https://bachilleratoitsi.vercel.app/assets/images/tierra.jpg" alt="Día de la Tierra">
+        <div class="info-evento">
+          <h4>DÍA DE LA TIERRA</h4>
+          <p>Se convive como familia y se enseña a cuidar y amar el planeta. Incluye proyectos ecológicos y desayuno entre alumnos y docentes.</p>
+          <p><strong>Fecha:</strong> 22 de abril</p>
+          <p><strong>Lugar:</strong> Zona verde del INSA</p>
+        </div>
+      </div>
+
+      <div class="evento">
+        <img src="https://bachilleratoitsi.vercel.app/assets/images/emprendedurismo.jpg" alt="Feria de Emprendedurismo">
+        <div class="info-evento">
+        <h4>FERIA DE EMPRENDEDURISMO</h4>
+          <p>Los alumnos ponen en práctica conocimientos de emprendedurismo, aprendiendo a generar ingresos con creatividad y trabajo en equipo.</p>
+        </div>
+      </div>
+
+      <div class="evento">
+        <img src="https://bachilleratoitsi.vercel.app/assets/images/feriatecnologica.jpg" alt="Feria Tecnológica">
+        <div class="info-evento">
+          <h4>FERIA TECNOLÓGICA</h4>
+          <p>Exposición de proyectos tecnológicos que fomentan la innovación estudiantil.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AÑO 3 -->
+    <section id="ano3" class="fadeOut" style="display:none;">
+      <h2>3° Año - Bachillerato ITSI</h2>
+
+      <h3>Profesores</h3>
+      <div class="profesores">
+        <div class="profesor">
+          <img src="https://bachilleratoitsi.vercel.app/assets/images/docente-wilson.jpeg" alt="Prof. Wilson Hernández Rivas">
+          <p>Prof. Wilson Hernández Rivas</p>
+        </div>
+        <div class="profesor">
+          <img src="https://bachilleratoitsi.vercel.app/assets/images/lor.PNG" alt="Prof. Roberto Arturo Arias">
+          <p>Prof. Roberto Arturo Arias</p>
+        </div>
+        <div class="profesor">
+          <img src="https://bachilleratoitsi.vercel.app/assets/images/inge-marta.jpeg" alt="Ing. Marta de Minero">
+          <p>Ing. Marta de Minero</p>
+        </div>
+      </div>
+
+      <h3>Temas</h3>
+      <div class="temas">
+      <ul>
+        <li>Gestión de bases de datos</li>
+        <li>Soporte de sistemas de información empresariales</li>
+        <li>Operación y monitoreo de centros de datos</li>
+        <li>Gestión de servicios de red y aplicaciones empresariales</li>
+        <li>Auditoría de sistemas</li>
+        <li>Conversación en inglés sobre auditoría</li>
+      </ul>
+      </div>
+
+      <h3>Eventos</h3>
+      <div class="evento">
+        <img src="https://bachilleratoitsi.vercel.app/assets/images/feriatecnologica.jpg" alt="Feria Tecnológica">
+        <div class="info-evento">
+          <h4>FERIA TECNOLÓGICA</h4>
+          <p>Exposición de proyectos creados por los estudiantes, donde se muestran innovaciones en software, robótica y diseño web.</p>
+          <p><strong>Fecha:</strong> 12 de junio de 2025</p>
+          <p><strong>Lugar:</strong> Auditorio Principal del ITSI</p>
+        </div>
+      </div>
+
+      <div class="evento">
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" alt="Semana de Inducción">
+        <div class="info-evento">
+          <h4>SEMANA DE INDUCCIÓN</h4>
+          <p>Actividad de bienvenida para los nuevos estudiantes donde se presentan los docentes, materias y la vida institucional.</p>
+          <p><strong>Fecha:</strong> 15 al 20 de enero de 2025</p>
+          <p><strong>Lugar:</strong> Salón de Actos del ITSI</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2025 Bachillerato ITSI — INSA</footer>
+
+  <script>
+    function mostrarSeccion(id, boton){
+      const secciones=document.querySelectorAll('main section');
+      secciones.forEach(sec=>{
+        sec.style.display='none';
+        sec.classList.remove('fadeIn');
+        sec.classList.add('fadeOut');
+      });
+
+      const seccion=document.getElementById(id);
+      seccion.style.display='block';
+      setTimeout(()=>{seccion.classList.remove('fadeOut');seccion.classList.add('fadeIn');},50);
+
+      const main=document.getElementById('contenido');
+      main.className='';
+      main.classList.add('bg-'+id);
+
+      document.querySelectorAll('nav button').forEach(btn=>btn.classList.remove('active'));
+      boton.classList.add('active');
+    }
+  </script>
+</body>
+</html>
